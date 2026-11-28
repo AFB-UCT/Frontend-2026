@@ -532,31 +532,100 @@ function crearContenedorTags(lugar) {
 // Modal handling (JS version)
 function abrirModal(lugar) {
   const modal = document.getElementById('modal-detalle');
+  const foto = document.getElementById('modal-foto');
   const titulo = document.getElementById('modal-titulo');
   const descripcion = document.getElementById('modal-descripcion');
   const tagsContainer = document.getElementById('modal-tags');
   const mapaContainer = document.getElementById('modal-mapa');
-  if (!modal || !titulo || !descripcion || !tagsContainer || !mapaContainer) return;
+  if (!modal || !foto || !titulo || !descripcion || !tagsContainer || !mapaContainer) return;
 
   titulo.textContent = lugar.nombre;
   descripcion.textContent = lugar.descripcion || '';
+  // Set large image source
+  foto.src = lugar.imagen;
+  foto.alt = `Imagen de ${lugar.nombre}`;
   // Reuse crearContenedorTags (already defined)
   const tags = crearContenedorTags(lugar);
   tagsContainer.replaceChildren();
   if (tags.hasChildNodes()) tagsContainer.appendChild(tags);
 
-  // Google Maps embed
+  // Google Maps embed — build a search-query embed (works without API key)
   mapaContainer.innerHTML = '';
-  if (lugar.googleMapsUrl) {
-    const iframe = document.createElement('iframe');
-    iframe.src = `${lugar.googleMapsUrl}&output=embed`;
-    iframe.width = '100%';
-    iframe.height = '300';
-    iframe.style.border = '0';
-    iframe.setAttribute('allowfullscreen', '');
-    iframe.setAttribute('loading', 'lazy');
-    mapaContainer.appendChild(iframe);
+
+  // Label above map
+  let mapaLabel = mapaContainer.previousElementSibling;
+  if (mapaLabel && mapaLabel.classList.contains('modal-mapa-label')) mapaLabel.remove();
+  const labelEl = document.createElement('p');
+  labelEl.className = 'modal-mapa-label';
+  labelEl.textContent = '📍 Ubicación';
+  mapaContainer.before(labelEl);
+  const mapQuery = encodeURIComponent(
+    [lugar.nombre, lugar.direccion, lugar.sector].filter(Boolean).join(' ')
+  );
+  const embedSrc = `https://maps.google.com/maps?q=${mapQuery}&output=embed&hl=es&z=15`;
+  const iframe = document.createElement('iframe');
+  iframe.src = embedSrc;
+  iframe.width = '100%';
+  iframe.height = '300';
+  iframe.style.border = '0';
+  iframe.setAttribute('allowfullscreen', '');
+  iframe.setAttribute('loading', 'lazy');
+  iframe.setAttribute('referrerpolicy', 'no-referrer-when-downgrade');
+  mapaContainer.appendChild(iframe);
+
+  // Contact buttons + fallback text
+  const contactoExistente = document.getElementById('modal-contacto');
+  if (contactoExistente) contactoExistente.remove();
+
+  const contactoDiv = document.createElement('div');
+  contactoDiv.id = 'modal-contacto';
+  contactoDiv.className = 'modal-contacto';
+
+  if (lugar.telefono || lugar.correo) {
+    // Section title
+    const contactTitle = document.createElement('p');
+    contactTitle.className = 'modal-contacto-title';
+    contactTitle.textContent = '📞 Contacto';
+    contactoDiv.appendChild(contactTitle);
+
+    const botonesDiv = document.createElement('div');
+    botonesDiv.className = 'modal-contacto__botones';
+
+    if (lugar.telefono) {
+      // Normalize phone: strip spaces, dashes, keep leading +
+      const telLimpio = lugar.telefono.replace(/[\s\-().]/g, '');
+      const wa = document.createElement('a');
+      wa.href = `https://wa.me/${telLimpio}`;
+      wa.target = '_blank';
+      wa.rel = 'noopener noreferrer';
+      wa.className = 'modal-btn modal-btn--whatsapp';
+      wa.innerHTML = `<span aria-hidden="true">💬</span> WhatsApp`;
+      botonesDiv.appendChild(wa);
+    }
+
+    if (lugar.correo) {
+      const mail = document.createElement('a');
+      mail.href = `https://mail.google.com/mail/?view=cm&to=${encodeURIComponent(lugar.correo)}`;
+      mail.target = '_blank';
+      mail.rel = 'noopener noreferrer';
+      mail.className = 'modal-btn modal-btn--gmail';
+      mail.innerHTML = `<span aria-hidden="true">✉️</span> Gmail`;
+      botonesDiv.appendChild(mail);
+    }
+
+    contactoDiv.appendChild(botonesDiv);
+
+    // Fallback plain text
+    const fallback = document.createElement('p');
+    fallback.className = 'modal-contacto__fallback';
+    const partes = [];
+    if (lugar.telefono) partes.push(`Tel: ${lugar.telefono}`);
+    if (lugar.correo) partes.push(lugar.correo);
+    fallback.textContent = partes.join(' · ');
+    contactoDiv.appendChild(fallback);
   }
+
+  mapaContainer.after(contactoDiv);
 
   modal.classList.remove('hidden');
 }
@@ -564,6 +633,7 @@ function abrirModal(lugar) {
 // Setup modal close listeners (run once)
 (function setupModal() {
   const modal = document.getElementById('modal-detalle');
+  const foto = document.getElementById('modal-foto');
   const btnCerrar = document.getElementById('cerrar-modal');
   if (modal && btnCerrar) {
     btnCerrar.addEventListener('click', () => modal.classList.add('hidden'));
@@ -573,6 +643,7 @@ function abrirModal(lugar) {
   }
 })();
 
+function crearTarjeta(lugar) {
   const tarjeta = document.createElement("div");
   tarjeta.className = "tarjeta";
   tarjeta.dataset.id = lugar.id;
@@ -629,13 +700,6 @@ function abrirModal(lugar) {
   if (lugar.descripcion) {
     contenedorTxt.appendChild(crearLinea("tarjeta__descripcion", lugar.descripcion));
   }
-  if (lugar.telefono) {
-    contenedorTxt.appendChild(crearLinea("tarjeta__contacto", `Tel: ${lugar.telefono}`));
-  }
-  if (lugar.correo) {
-    contenedorTxt.appendChild(crearLinea("tarjeta__contacto", lugar.correo));
-  }
-
   const verMas = document.createElement("a");
   verMas.href = "#"; // will open modal
     verMas.addEventListener('click', function(e) {
@@ -893,9 +957,16 @@ grid?.addEventListener("click", (e) => {
   }
 
   const enlace = e.target.closest(".boton__vermas");
-  if (!enlace) return;
-  saliendoAFicha = true;
-  guardarEstado();
+  if (enlace) {
+    const id = enlace.dataset.id;
+    const lugar = todosLosLugares.find(l => l.id === id);
+    if (lugar) {
+      abrirModal(lugar);
+      saliendoAFicha = true;
+      guardarEstado();
+    }
+    return;
+  }
 });
 
 btnAnterior?.addEventListener("click", () => cambiarPagina(paginaActual - 1));
