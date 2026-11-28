@@ -227,12 +227,151 @@ footer h4 {
     transform: translateY(-6px);
 }
 
+.tarjeta__img {
+    position: relative;
+}
+
 .tarjeta__img img {
     display: block;
     width: 100%;
     height: 200px;
     object-fit: cover;
     border-radius: 10px;
+}
+
+/* Badge flotante destacado en la imagen */
+.tarjeta__badge-overlay {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #FFB800 0%, #F59E0B 100%);
+    color: #1A2A23;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.6px;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.28);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    z-index: 2;
+    text-transform: uppercase;
+}
+
+/* Contenedor de Tags visibles */
+.tarjeta__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 8px 0 10px 0;
+    align-items: center;
+}
+
+/* Estilo base de cada tag */
+.tarjeta__tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: 0.2px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    border: 1px solid transparent;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.tarjeta__tag:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
+}
+
+/* Tag: Recomendado / Destacado */
+.tarjeta__tag--recomendado {
+    background-color: #FEF3C7;
+    color: #92400E;
+    border-color: #F59E0B;
+}
+
+/* Tags: Categorías */
+.tarjeta__tag--cat-natural {
+    background-color: #D1FAE5;
+    color: #065F46;
+    border-color: #34D399;
+}
+
+.tarjeta__tag--cat-cultura {
+    background-color: #EDE9FE;
+    color: #5B21B6;
+    border-color: #A78BFA;
+}
+
+.tarjeta__tag--cat-tienda {
+    background-color: #E0F2FE;
+    color: #0369A1;
+    border-color: #38BDF8;
+}
+
+.tarjeta__tag--cat-otro {
+    background-color: #E2E8F0;
+    color: #1E293B;
+    border-color: #94A3B8;
+}
+
+/* Tag: Sector */
+.tarjeta__tag--sector {
+    background-color: #E2ECE7;
+    color: #244B3B;
+    border-color: #9EC4B5;
+}
+
+/* Tags: Accesibilidad */
+.tarjeta__tag--acc-accesible {
+    background-color: #DCFCE7;
+    color: #14532D;
+    border-color: #4ADE80;
+    font-weight: 800;
+}
+
+.tarjeta__tag--acc-parcial {
+    background-color: #FEF9C3;
+    color: #854D0E;
+    border-color: #FACC15;
+}
+
+.tarjeta__tag--acc-pendiente {
+    background-color: #F1F5F9;
+    color: #475569;
+    border-color: #CBD5E1;
+}
+
+/* Tags: Etiquetas específicas de inclusión */
+.tarjeta__tag--etiqueta-silla {
+    background-color: #E0F2FE;
+    color: #075985;
+    border-color: #7DD3FC;
+}
+
+.tarjeta__tag--etiqueta-movilidad {
+    background-color: #ECFDF5;
+    color: #065F46;
+    border-color: #6EE7B7;
+}
+
+.tarjeta__tag--etiqueta-mayores {
+    background-color: #FCE7F3;
+    color: #9D174D;
+    border-color: #F472B6;
+}
+
+.tarjeta__tag--etiqueta-default {
+    background-color: #F1F5F9;
+    color: #334155;
+    border-color: #CBD5E1;
 }
 
 .tarjeta__texto {

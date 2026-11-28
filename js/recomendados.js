@@ -2,6 +2,130 @@
 (() => {
     const ENDPOINT = "https://6ad7dc9f95e98f36aef2d123.mockapi.io/api/v1/lugares";
     const contenedor = document.getElementById("lista-recomendados");
+
+    function normalizarEtiquetas(crudo) {
+        if (Array.isArray(crudo)) {
+            return crudo.map((item) => String(item).trim()).filter(Boolean);
+        }
+        if (typeof crudo === "string" && crudo.trim()) {
+            try {
+                const parsed = JSON.parse(crudo);
+                if (Array.isArray(parsed)) {
+                    return parsed.map((item) => String(item).trim()).filter(Boolean);
+                }
+            } catch {
+                return crudo.split(",").map((s) => s.trim()).filter(Boolean);
+            }
+        }
+        return [];
+    }
+
+    function formatoEtiquetaTexto(tag) {
+        const clave = String(tag).toLowerCase().trim();
+        if (clave === "silla_ruedas" || clave === "silla de ruedas") {
+            return { texto: "Silla de ruedas", icono: "♿" };
+        }
+        if (clave === "movilidad_reducida" || clave === "movilidad reducida") {
+            return { texto: "Movilidad reducida", icono: "🚶" };
+        }
+        if (clave === "personas_mayores" || clave === "adultos_mayores" || clave === "personas mayores") {
+            return { texto: "Personas mayores", icono: "👵" };
+        }
+        const legible = String(tag)
+            .replace(/[_-]/g, " ")
+            .replace(/\b\w/g, (c) => c.toUpperCase());
+        return { texto: legible, icono: "🏷️" };
+    }
+
+    function crearContenedorTags(lugar) {
+        const contenedorTags = document.createElement("div");
+        contenedorTags.className = "tarjeta__tags";
+        contenedorTags.setAttribute("aria-label", "Etiquetas informativas");
+
+        if (lugar.recomendado) {
+            const tag = document.createElement("span");
+            tag.className = "tarjeta__tag tarjeta__tag--recomendado";
+            tag.innerHTML = `<span aria-hidden="true">⭐</span> Destacado`;
+            contenedorTags.appendChild(tag);
+        }
+
+        if (lugar.categoria) {
+            const tag = document.createElement("span");
+            let icono = "🏷️";
+            let claseCat = "tarjeta__tag--cat-otro";
+            const catLower = String(lugar.categoria).toLowerCase();
+            if (catLower.includes("natural")) {
+                icono = "🌿";
+                claseCat = "tarjeta__tag--cat-natural";
+            } else if (catLower.includes("cultura") || catLower.includes("patrimonio")) {
+                icono = "🏛️";
+                claseCat = "tarjeta__tag--cat-cultura";
+            } else if (catLower.includes("tienda") || catLower.includes("venta") || catLower.includes("comercio")) {
+                icono = "🛍️";
+                claseCat = "tarjeta__tag--cat-tienda";
+            }
+            tag.className = `tarjeta__tag tarjeta__tag--categoria ${claseCat}`;
+            tag.innerHTML = `<span aria-hidden="true">${icono}</span> ${lugar.categoria}`;
+            contenedorTags.appendChild(tag);
+        }
+
+        if (lugar.sector) {
+            const tag = document.createElement("span");
+            tag.className = "tarjeta__tag tarjeta__tag--sector";
+            tag.innerHTML = `<span aria-hidden="true">📍</span> ${lugar.sector}`;
+            contenedorTags.appendChild(tag);
+        }
+
+        if (lugar.accesibilidad) {
+            const tag = document.createElement("span");
+            let icono = "♿";
+            let textoAccesible = lugar.accesibilidad;
+            let claseAcc = "tarjeta__tag--acc-pendiente";
+
+            const accLower = String(lugar.accesibilidad).toLowerCase();
+            if (accLower === "accesible") {
+                icono = "♿";
+                textoAccesible = "Accesible";
+                claseAcc = "tarjeta__tag--acc-accesible";
+            } else if (accLower === "parcialmente_accesible" || accLower === "parcialmente accesible") {
+                icono = "⚠️";
+                textoAccesible = "Parcialmente accesible";
+                claseAcc = "tarjeta__tag--acc-parcial";
+            } else if (accLower === "informacion_pendiente" || accLower === "pendiente") {
+                icono = "ℹ️";
+                textoAccesible = "Info pendiente";
+                claseAcc = "tarjeta__tag--acc-pendiente";
+            }
+
+            tag.className = `tarjeta__tag tarjeta__tag--accesibilidad ${claseAcc}`;
+            tag.innerHTML = `<span aria-hidden="true">${icono}</span> ${textoAccesible}`;
+            contenedorTags.appendChild(tag);
+        }
+
+        const tagsList = normalizarEtiquetas(lugar.etiquetas);
+        if (tagsList.length > 0) {
+            tagsList.forEach((etiquetaStr) => {
+                if (!etiquetaStr) return;
+                const { texto: labelTexto, icono } = formatoEtiquetaTexto(etiquetaStr);
+                const tag = document.createElement("span");
+                let claseMod = "tarjeta__tag--etiqueta-default";
+                const eLower = String(etiquetaStr).toLowerCase();
+                if (eLower.includes("silla")) {
+                    claseMod = "tarjeta__tag--etiqueta-silla";
+                } else if (eLower.includes("movilidad")) {
+                    claseMod = "tarjeta__tag--etiqueta-movilidad";
+                } else if (eLower.includes("mayor")) {
+                    claseMod = "tarjeta__tag--etiqueta-mayores";
+                }
+                tag.className = `tarjeta__tag tarjeta__tag--etiqueta ${claseMod}`;
+                tag.innerHTML = `<span aria-hidden="true">${icono}</span> ${labelTexto}`;
+                contenedorTags.appendChild(tag);
+            });
+        }
+
+        return contenedorTags;
+    }
+
     // Obtener lugares desde MockAPI
     async function obtenerRecomendados() {
         try {
@@ -51,12 +175,25 @@
                 informacionTarjeta.appendChild(botonRuta);
                 tarjeta.appendChild(imagen);
                 tarjeta.appendChild(informacionTarjeta);
+
+                if (lugar.recomendado) {
+                    const badgeDestacado = document.createElement("span");
+                    badgeDestacado.className = "tarjeta__badge-overlay";
+                    badgeDestacado.innerHTML = `<span aria-hidden="true">⭐</span> RECOMENDADO`;
+                    badgeDestacado.setAttribute("aria-label", "Lugar recomendado");
+                    tarjeta.appendChild(badgeDestacado);
+                }
+
                 // Panel de información
                 const aside = document.createElement("aside");
                 aside.className = "lugar-aside";
                 // Nombre
                 const titulo = document.createElement("h3");
                 titulo.textContent = lugar.name;
+
+                // Tags de la API
+                const tagsElement = crearContenedorTags(lugar);
+
                 // Descripción
                 const descripcion = document.createElement("p");
                 descripcion.className = "lugar-descripcion";
@@ -86,6 +223,9 @@
                 direccion.appendChild(textoDireccion);
                 // Unir información
                 aside.appendChild(titulo);
+                if (tagsElement.hasChildNodes()) {
+                    aside.appendChild(tagsElement);
+                }
                 aside.appendChild(descripcion);
                 aside.appendChild(calificacion);
                 aside.appendChild(direccion);
