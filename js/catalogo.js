@@ -529,7 +529,50 @@ function crearContenedorTags(lugar) {
   return contenedor;
 }
 
-function crearTarjeta(lugar) {
+// Modal handling (JS version)
+function abrirModal(lugar) {
+  const modal = document.getElementById('modal-detalle');
+  const titulo = document.getElementById('modal-titulo');
+  const descripcion = document.getElementById('modal-descripcion');
+  const tagsContainer = document.getElementById('modal-tags');
+  const mapaContainer = document.getElementById('modal-mapa');
+  if (!modal || !titulo || !descripcion || !tagsContainer || !mapaContainer) return;
+
+  titulo.textContent = lugar.nombre;
+  descripcion.textContent = lugar.descripcion || '';
+  // Reuse crearContenedorTags (already defined)
+  const tags = crearContenedorTags(lugar);
+  tagsContainer.replaceChildren();
+  if (tags.hasChildNodes()) tagsContainer.appendChild(tags);
+
+  // Google Maps embed
+  mapaContainer.innerHTML = '';
+  if (lugar.googleMapsUrl) {
+    const iframe = document.createElement('iframe');
+    iframe.src = `${lugar.googleMapsUrl}&output=embed`;
+    iframe.width = '100%';
+    iframe.height = '300';
+    iframe.style.border = '0';
+    iframe.setAttribute('allowfullscreen', '');
+    iframe.setAttribute('loading', 'lazy');
+    mapaContainer.appendChild(iframe);
+  }
+
+  modal.classList.remove('hidden');
+}
+
+// Setup modal close listeners (run once)
+(function setupModal() {
+  const modal = document.getElementById('modal-detalle');
+  const btnCerrar = document.getElementById('cerrar-modal');
+  if (modal && btnCerrar) {
+    btnCerrar.addEventListener('click', () => modal.classList.add('hidden'));
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) modal.classList.add('hidden');
+    });
+  }
+})();
+
   const tarjeta = document.createElement("div");
   tarjeta.className = "tarjeta";
   tarjeta.dataset.id = lugar.id;
@@ -594,7 +637,11 @@ function crearTarjeta(lugar) {
   }
 
   const verMas = document.createElement("a");
-  verMas.href = lugar.googleMapsUrl || "#";
+  verMas.href = "#"; // will open modal
+    verMas.addEventListener('click', function(e) {
+      e.preventDefault();
+      abrirModal(lugar);
+    });
   if (lugar.googleMapsUrl) verMas.target = "_blank";
   verMas.className = "boton__vermas";
   verMas.textContent = "Ver mas";
