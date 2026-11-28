@@ -5,13 +5,13 @@
 
   |  **Nombre** |   *Rol ágil*   |
 
-  | **Martina Iturrieta** |   *?*
+  | **Martina Iturrieta** |   *Product Owner*
   
-  | **Agustín Flores**    | *?*
+  | **Agustín Flores**    | *QA Tester*
   
-  | **Vicente Barrientos** | *?*
+  | **Vicente Barrientos** | *Dev*
   
-  | **Alejandro Mansilla** | *?*
+  | **Alejandro Mansilla** | *Scrum Master*
   
   | **Benjamín Cornejo**  | x
 
@@ -39,7 +39,7 @@
 ## Estado del proyecto 
 
   - Sprint actual: Sprint 3
-  - Última actualización: 12 nov
+  - Última actualización: 26 nov
 
 ## Tablero Kanban
 
