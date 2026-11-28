@@ -586,7 +586,52 @@ function crearContenedorTags(lugar: Lugar): HTMLDivElement {
   return contenedor;
 }
 
-function crearTarjeta(lugar: Lugar): HTMLDivElement {
+// Modal handling functions
+function abrirModal(lugar: Lugar): void {
+  const modal = document.getElementById('modal-detalle') as HTMLElement | null;
+  const titulo = document.getElementById('modal-titulo') as HTMLElement | null;
+  const descripcion = document.getElementById('modal-descripcion') as HTMLElement | null;
+  const tagsContainer = document.getElementById('modal-tags') as HTMLElement | null;
+  const mapaContainer = document.getElementById('modal-mapa') as HTMLElement | null;
+  if (!modal || !titulo || !descripcion || !tagsContainer || !mapaContainer) return;
+
+  // Fill content
+  titulo.textContent = lugar.nombre;
+  descripcion.textContent = lugar.descripcion || '';
+  // Tags (reuse crearContenedorTags)
+  const tags = crearContenedorTags(lugar);
+  tagsContainer.replaceChildren();
+  if (tags.hasChildNodes()) tagsContainer.appendChild(tags);
+
+  // Google Maps embed
+  mapaContainer.innerHTML = '';
+  if (lugar.googleMapsUrl) {
+    const iframe = document.createElement('iframe');
+    iframe.src = `${lugar.googleMapsUrl}&output=embed`;
+    iframe.width = '100%';
+    iframe.height = '300';
+    iframe.style.border = '0';
+    iframe.setAttribute('allowfullscreen', '');
+    iframe.setAttribute('loading', 'lazy');
+    mapaContainer.appendChild(iframe);
+  }
+
+  modal.classList.remove('hidden');
+}
+
+// Close modal listener (run once when script loads)
+(function setupModal() {
+  const modal = document.getElementById('modal-detalle') as HTMLElement | null;
+  const btnCerrar = document.getElementById('cerrar-modal') as HTMLElement | null;
+  if (modal && btnCerrar) {
+    btnCerrar.addEventListener('click', () => modal.classList.add('hidden'));
+    // also close on backdrop click
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) modal.classList.add('hidden');
+    });
+  }
+})();
+
   const tarjeta = document.createElement("div");
   tarjeta.className = "tarjeta";
   tarjeta.dataset.id = lugar.id;
@@ -651,7 +696,11 @@ function crearTarjeta(lugar: Lugar): HTMLDivElement {
   }
 
   const verMas = document.createElement("a");
-  verMas.href = lugar.googleMapsUrl || "#";
+  verMas.href = "#"; // will open modal
+    verMas.addEventListener('click', (e) => {
+      e.preventDefault();
+      abrirModal(lugar);
+    });
   if (lugar.googleMapsUrl) verMas.target = "_blank";
   verMas.className = "boton__vermas";
   verMas.textContent = "Ver mas";
