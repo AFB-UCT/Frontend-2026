@@ -121,114 +121,194 @@ h3 {
     font-size: 1.3rem;
 }
 
-/* ===== Mapa y lugares ===== */
-.banner {
+/* ===== Planificador de rutas ===== */
+.planificador {
     width: 90%;
     max-width: 1200px;
+    margin-bottom: 30px;
+}
+
+.intro {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.filtros {
     display: flex;
-    flex-direction: column;
-    margin-top: 50px;
-}
-
-.mapa iframe {
-    max-width: 100%;
-}
-
-.cartas {
-    margin-bottom: 50px;
-    background-color: transparent;
-    width: 90%;
-    max-width: 1200px;
-    display: flex;
-    gap: 10px;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-}
-
-.lugares {
-    width: 100%;
-    display: grid;
-    grid-template-columns: 1fr;
-    align-items: center;
-    justify-content: center;
-    flex: 1;
-}
-
-.tarjeta_lugar {
-    background-color: #D5E5DD;
-    display: flex;
-    align-items: center;
-    justify-content: space-around;
-    margin: 10px;
     flex-wrap: wrap;
-    flex-grow: 1;
-    flex-basis: 30%;
     gap: 10px;
+    margin-bottom: 20px;
+}
+
+.filtros input,
+.filtros select {
+    flex: 1 1 200px;
+    padding: 10px 12px;
+    font-size: 1rem;
+    color: #1A2A23;
+    background-color: #E1ECE7;
     border: 1px solid #1F7A4D;
     border-radius: 10px;
-    transition: transform 0.3s ease;
 }
 
-.tarjeta_lugar:hover {
-    transform: translateY(-6px);
+.plan-grid {
+    display: grid;
+    grid-template-columns: 1fr 380px;
+    gap: 20px;
+    align-items: start;
 }
 
-.tarjeta_lugar img {
-    background-color: #E1ECE7;
-    border-radius: 20px;
-    height: 50%;
-    width: 50px;
-    margin: 10px;
-}
+.plan-mapa { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.plan-lateral { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
 
-.tarjeta_lugar a {
-    padding: 10px 18px;
-    margin: 19px;
-    background-color: #2B5441;
-    color: white;
-    border-radius: 10px;
-    text-decoration: none;
-    font-weight: 600;
+.transporte { display: flex; gap: 10px; }
+
+.modo {
+    flex: 1;
+    padding: 12px 16px;
     font-size: 1rem;
+    font-weight: 600;
+    color: #1A2A23;
+    background-color: #E1ECE7;
     border: 1px solid #1A2A23;
+    border-radius: 10px;
+    cursor: pointer;
     transition: background-color 0.2s;
 }
 
-.tarjeta_lugar a:hover {
+.modo:hover { background-color: #dbfcee; }
+.modo.activo { background-color: #2B5441; color: #fff; }
+
+#mapa-ruta {
+    width: 100%;
+    height: 520px;
+    border: 1px solid #1F7A4D;
+    border-radius: 10px;
+    z-index: 0;
+}
+
+.estado { font-size: 0.95rem; font-style: italic; }
+
+.resumen {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    background-color: #D5E5DD;
+    border: 1px solid #1F7A4D;
+    border-radius: 10px;
+}
+
+.resumen div { display: flex; flex-direction: column; flex: 1 1 90px; font-size: 0.9rem; }
+.resumen strong { font-size: 1.1rem; color: #1A2A23; }
+
+.btn-limpiar,
+.btn-lugar,
+.btn-reintentar {
+    padding: 8px 14px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #fff;
+    background-color: #2B5441;
+    border: 1px solid #1A2A23;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn-limpiar:hover,
+.btn-lugar:hover,
+.btn-reintentar:hover { background-color: #1F7A4D; }
+.btn-lugar.quitar { background-color: #7A2B2B; }
+.btn-lugar:disabled { background-color: #8A9A92; cursor: not-allowed; }
+
+.panel {
+    padding: 14px;
+    background-color: #D5E5DD;
+    border: 1px solid #1F7A4D;
+    border-radius: 10px;
+}
+
+.panel h3 { margin-bottom: 10px; }
+
+.paradas { list-style: none; counter-reset: parada; display: flex; flex-direction: column; gap: 8px; }
+
+.parada {
+    counter-increment: parada;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 10px;
+    background-color: #E1ECE7;
+    border-radius: 8px;
+}
+
+.parada__nombre::before { content: counter(parada) ". "; font-weight: 700; color: #2B5441; }
+.parada__acciones { display: flex; gap: 4px; flex-shrink: 0; }
+
+.parada__acciones button {
+    width: 34px;
+    height: 34px;
+    font-size: 1rem;
+    color: #1A2A23;
+    background-color: #fff;
+    border: 1px solid #1F7A4D;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.parada__acciones button:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.lugares-lista {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-height: 420px;
+    overflow-y: auto;
+}
+
+.lugar { display: flex; gap: 10px; padding: 8px; background-color: #E1ECE7; border-radius: 8px; }
+.lugar img { width: 76px; height: 76px; object-fit: cover; border-radius: 8px; flex-shrink: 0; }
+.lugar__info { display: flex; flex-direction: column; gap: 4px; align-items: flex-start; font-size: 0.9rem; }
+
+/* Marcadores (Leaflet divIcon) */
+.pin {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    margin: 6px;
+    background-color: #3A6B56;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    box-shadow: 0 0 4px rgba(0, 0, 0, 0.5);
+}
+
+.pin--sel {
+    width: 28px;
+    height: 28px;
+    margin: 0;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #fff;
     background-color: #1F7A4D;
+    border-color: #F2C94C;
 }
 
-.tarjeta_lugar p {
-    font-weight: 600;
-    font-size: 1.05rem;
-    font-style: italic;
-    margin: 10px;
-    background-color: #E1ECE7;
-    color: #1A2A23;
-    padding: 8px 14px;
-    border-radius: 8px;
-}
-
-.tarjeta_lugar h3 {
-    font-weight: 600;
-    font-size: 1.15rem;
-    margin: 10px;
-    background-color: #E1ECE7;
-    color: #1A2A23;
-    padding: 8px 14px;
-    border-radius: 8px;
-}
+.popup { display: flex; flex-direction: column; gap: 6px; font-size: 0.9rem; }
 
 /* ===== Responsive (mismo breakpoint que index) ===== */
 @media (max-width: 900px) {
-    .mapa iframe {
-        width: 100%;
-        height: 500px;
-    }
-
     h2 {
         margin-top: 70px;
         font-size: 1.6rem;
     }
+
+    .plan-grid { grid-template-columns: 1fr; }
+    #mapa-ruta { height: 400px; }
+    .lugares-lista { max-height: 360px; }
 }

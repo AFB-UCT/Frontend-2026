@@ -5,7 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>EcoRuta</title>
     <link rel="icon" type="image/png" href="../assets/iconos/ecorutalogo.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
     <link rel="stylesheet" href="../css/style_mapa.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js" defer></script>
+    <script src="../js/mapa.js" defer></script>
 </head>
 <body>
     <main>
@@ -16,35 +19,58 @@
         <div class="nav__l">
             <a href="lugares.html" aria-label="Ver el catálogo completo de lugares">Lugares</a>
             <a href="horarios.html" aria-label="Ver los horarios de los servicios">Horarios</a>
-            <a href="#" aria-label="Ver el mapa de rutas y sucursales">Mapa</a>
+            <a href="#" aria-label="Ver el mapa de rutas y sucursales">Rutas</a>
             <a href="info.html" aria-label="Ver información sobre la empresa">Información</a>
             <a href="emprendimientos.html" aria-label="Ver los Emprendimientos">Emprendimientos</a>
         </div>
     </nav>
-    <section class="banner">
-        <div class="mapa">
-            <iframe src="https://www.google.com/maps/d/u/0/embed?mid=1KgUboKK8Pa9RDM-QHjCxn4GLo_5r3XA&ehbc=2E312F" width="100%" height="700px" title="Mapa de rutas y sucursales"></iframe>
+
+    <section class="planificador">
+        <h2>Planifica tu ruta</h2>
+        <p class="intro">Elige los lugares que quieres visitar, ordénalos y mira tu recorrido a pie o en bicicleta sobre el mapa.</p>
+
+        <div class="filtros">
+            <input type="search" id="buscador" placeholder="Buscar lugar…" aria-label="Buscar lugar">
+            <select id="filtro-sector" aria-label="Filtrar por sector"><option value="todos">Todos los sectores</option></select>
+            <select id="filtro-categoria" aria-label="Filtrar por categoría"><option value="todas">Todas las categorías</option></select>
+        </div>
+
+        <div class="plan-grid">
+            <div class="plan-mapa">
+                <div class="transporte" role="group" aria-label="Medio de transporte">
+                    <button type="button" class="modo activo" data-modo="foot" aria-pressed="true">🚶 Caminata</button>
+                    <button type="button" class="modo" data-modo="bike" aria-pressed="false">🚲 Bicicleta</button>
+                </div>
+                <div id="mapa-ruta" role="region" aria-label="Mapa interactivo de lugares"></div>
+                <p id="estado-ruta" class="estado" role="status" aria-live="polite"></p>
+                <div class="resumen">
+                    <div><span>Destinos</span><strong id="res-cantidad">0</strong></div>
+                    <div><span>Distancia</span><strong id="res-distancia">—</strong></div>
+                    <div><span>Tiempo</span><strong id="res-tiempo">—</strong></div>
+                    <div><span>Transporte</span><strong id="res-modo">Caminata</strong></div>
+                    <button type="button" id="btn-limpiar" class="btn-limpiar">Limpiar recorrido</button>
+                </div>
+            </div>
+
+            <div class="plan-lateral">
+                <section class="panel">
+                    <h3>Tu recorrido</h3>
+                    <p id="paradas-vacio" class="estado">Aún no hay destinos. Agrega lugares de la lista.</p>
+                    <ol id="lista-paradas" class="paradas"></ol>
+                </section>
+                <section class="panel">
+                    <h3>Lugares disponibles</h3>
+                    <div id="estado-lugares" class="estado" role="status" aria-live="polite"></div>
+                    <ul id="lista-lugares" class="lugares-lista"></ul>
+                </section>
+            </div>
         </div>
     </section>
-    <section class="cartas">
-        <h2>Lugares en el mapa</h2>
-        <div class="lugares">
-            <div class="tarjeta_lugar">
-                <img src="../assets/iconos/localidad.webp"alt="Ícono de ubicación para la Sucursal 1" width="100%" height="100%"> <h3>Sucursal 1</h3> <p>Calle</p> <a href="">Google Maps</a>
-            </div>
-            <div class="tarjeta_lugar">
-                <img src="../assets/iconos/localidad.webp" alt="Ícono de ubicación para la Sucursal 2" width="100%" height="100%"> <h3>Sucursal 2</h3> <p>Calle</p> <a href="">Google Maps</a>
-            </div>
-            <div class="tarjeta_lugar">
-                <img src="../assets/iconos/localidad.webp" alt="Ícono de ubicación para la Sucursal 3" width="100%" height="100%"> <h3>Sucursal 3</h3> <p>Calle</p> <a href="">Google Maps</a>
-            </div>
-        </div>
-    </section>
+
     <footer>
             <h4>Contacto</h4>
             <p>Correo: ecoruta@gmail.com <br>
                 Numero telefonico: +56920189289 <br>
-                Edificio: Edificio Av. Alemania 569 <br>
                 Redes: <a href="">LinkTree</a>
             </p>
             <br>
