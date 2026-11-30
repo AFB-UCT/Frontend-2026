@@ -731,6 +731,10 @@ footer h4 {
     padding: 10px 20px;
     border: none;
     background-color: transparent;
+    position: fixed;
+    bottom: 1rem;
+    right: 1rem;
+    z-index: 10;
 }
 
 .catalogo-estado--cargando .catalogo-spinner {
@@ -900,6 +904,25 @@ footer h4 {
     opacity: 0.6;
 }
 
+
+#catalogo-grid {
+  min-height: 100vh; /* evita que el footer salte hacia abajo */
+}
+
+.tarjeta__img {
+  width: 100%;
+  aspect-ratio: 4 / 3; /* reserva el espacio exacto antes de que cargue la foto */
+  overflow: hidden;
+}
+
+.tarjeta__img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+
 /* ===== Accesibilidad ===== */
 @media (prefers-reduced-motion: reduce) {
     .catalogo-spinner { animation-duration: 3s; }
@@ -908,3 +931,4 @@ footer h4 {
     .skeleton-boton { animation: none; }
     .catalogo-toast { transition: none; }
 }
+
