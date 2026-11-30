@@ -643,7 +643,7 @@ function abrirModal(lugar) {
   }
 })();
 
-function crearTarjeta(lugar) {
+function crearTarjeta(lugar, esPrimera=false) {
   const tarjeta = document.createElement("div");
   tarjeta.className = "tarjeta";
   tarjeta.dataset.id = lugar.id;
@@ -654,7 +654,13 @@ function crearTarjeta(lugar) {
   const img = document.createElement("img");
   img.src = lugar.imagen;
   img.alt = `Imagen de ${lugar.nombre}`;
-  img.loading = "lazy";
+  if (esPrimera) {
+    img.fetchPriority = "high";
+    img.loading = "eager";
+  } else {
+    img.loading = "lazy";
+  }
+
   img.addEventListener(
     "error",
     () => {
@@ -730,6 +736,9 @@ function crearTarjeta(lugar) {
 function renderizarTarjetas(lugares) {
   if (!grid) return;
   const fragmento = document.createDocumentFragment();
+  lugares.forEach((lugar, index) => {
+    fragmento.appendChild(crearTarjeta(lugar, index === 0));
+  });
   for (const lugar of lugares) {
     fragmento.appendChild(crearTarjeta(lugar));
   }
