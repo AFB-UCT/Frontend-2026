@@ -739,9 +739,6 @@ function renderizarTarjetas(lugares) {
   lugares.forEach((lugar, index) => {
     fragmento.appendChild(crearTarjeta(lugar, index === 0));
   });
-  for (const lugar of lugares) {
-    fragmento.appendChild(crearTarjeta(lugar));
-  }
   grid.replaceChildren(fragmento);
 }
 
