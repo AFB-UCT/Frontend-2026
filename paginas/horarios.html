@@ -7,6 +7,8 @@
     <link rel="icon" type="image/png" href="../assets/iconos/ecorutalogo.png">
     <link rel="stylesheet" href="../css/style_horarios.css">
     <link rel="stylesheet" href="../css/footer.css">
+    <script src="../js/solicitudes.js" defer></script>
+    <script src="../js/horarios.js" defer></script>
 </head>
 <body>
     <main>
@@ -24,63 +26,9 @@
                 </div>
             </nav>
  
-        <h2>Tiempo / Horarios</h2>
- 
-        <section class="seleccion__lugar" id="seleccion-lugar">
-            <label for="lugar">Seleccionar lugar / ruta</label>
-            <select name="lugar" id="lugar">
-                <option value="">Selecciona una opción</option>
-                <option value="lugar1">Lugar 1</option>
-                <option value="lugar2">Lugar 2</option>
-                <option value="lugar3">Lugar 3</option>
-            </select>
-        </section>
- 
-        <section class="horario__semanal" id="horario-semanal">
-            <h3>Horario semanal</h3>
-            <div class="tabla-contenedor-horario">
-            <table>
-                <thead>
-                    <tr>
-                        <td></td>
-                        <th>Lunes</th>
-                        <th>Martes</th>
-                        <th>Miercoles</th>
-                        <th>Jueves</th>
-                        <th>Viernes</th>
-                        <th>Sabado</th>
-                        <th>Domingo</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <th>Apertura</th>
-                        <td>09:00</td>
-                        <td>09:00</td>
-                        <td>09:00</td>
-                        <td>09:00</td>
-                        <td>09:00</td>
-                        <td>09:00</td>
-                        <td>09:00</td>
-                    </tr>
-                    <tr>
-                        <th>Cierre</th>
-                        <td>18:00</td>
-                        <td>18:00</td>
-                        <td>18:00</td>
-                        <td>18:00</td>
-                        <td>18:00</td>
-                        <td>18:00</td>
-                        <td>18:00</td>
-                    </tr>
-                </tbody>
-            </table>
-            </div>
-        </section>
- 
         <section class="horario__especial" id="horario-especial">
             <h3>Horarios especiales / feriados</h3>
-            <ul>
+            <ul id="lista-horarios-especiales">
                 <li>
                     <span class="fecha">---- Fecha ----</span>
                     <span class="evento">---- Evento ----</span>
@@ -97,6 +45,52 @@
                     <span class="horario">---- Horario ----</span>
                 </li>
             </ul>
+        </section>
+
+        <section class="formulario__evento" aria-labelledby="titulo-agregar-evento">
+            <h3 id="titulo-agregar-evento">Solicitar evento de emprendedor</h3>
+            <p class="formulario__evento-subtitulo">
+                ¿Eres emprendedor local? Envía la solicitud de tu feria, taller u horario especial para que aparezca en la cartelera tras ser aprobado por administración.
+            </p>
+            <form id="form-evento" class="formulario-evento__form" novalidate>
+                <div class="form-group">
+                    <label for="evento-emprendimiento">Nombre del emprendimiento</label>
+                    <input type="text" id="evento-emprendimiento" name="emprendimiento" placeholder="Ej: Artesanías del Sur" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="evento-nombre">Nombre del evento</label>
+                    <input type="text" id="evento-nombre" name="nombre" placeholder="Ej: Feria de productos locales" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="evento-lugar">Lugar o sector</label>
+                    <input type="text" id="evento-lugar" name="lugar" placeholder="Ej: Cerro Ñielol, Temuco" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="evento-fecha">Fecha</label>
+                        <input type="date" id="evento-fecha" name="fecha" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="evento-inicio">Hora de inicio</label>
+                        <input type="time" id="evento-inicio" name="inicio" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="evento-fin">Hora de término</label>
+                        <input type="time" id="evento-fin" name="fin" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="evento-descripcion">Descripción (opcional)</label>
+                    <textarea id="evento-descripcion" name="descripcion" rows="3" placeholder="Cuenta brevemente qué actividades o productos habrá..."></textarea>
+                </div>
+
+                <button type="submit" class="formulario-evento__btn">Enviar solicitud de evento</button>
+                <p id="evento-estado" class="formulario-evento__estado" role="status" aria-live="polite" hidden></p>
+            </form>
         </section>
  
  
@@ -137,8 +131,7 @@
                 <div class="pie__col" role="navigation" aria-label="En esta página">
                     <h4>En esta página</h4>
                     <ul>
-                        <li><a href="#seleccion-lugar">Seleccionar lugar o ruta</a></li>
-                        <li><a href="#horario-semanal">Horario semanal</a></li>
+                        <li><a href="#titulo-agregar-evento">Solicitar un evento</a></li>
                         <li><a href="#horario-especial">Horarios especiales y feriados</a></li>
                     </ul>
                 </div>
