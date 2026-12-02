@@ -388,30 +388,6 @@ h3 {
     color: #14532d;
 }
 
-/* ===== Pie de página ===== */
-footer {
-    width: 100%;
-    background-color: var(--verde-50);
-    text-align: center;
-    line-height: 1.7;
-    padding: 20px 20px 40px;
-}
-
-footer h4 {
-    color: var(--verde-700);
-    font-size: 1.2rem;
-    margin-bottom: 10px;
-}
-
-footer a {
-    color: var(--verde-700);
-    font-weight: 600;
-}
-
-footer a:hover {
-    color: var(--verde-500);
-}
-
 .copy {
     width: 100%;
     background-color: var(--verde-900);

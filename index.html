@@ -7,7 +7,9 @@
     <title>EcoRuta</title>
     <link rel="icon" type="image/png" href="./assets/iconos/ecorutalogo.png">
     <link rel="stylesheet" href="./style_index.css">
-    <script src="./js/recomendados.js" defer></script>
+    <link rel="stylesheet" href="./css/footer.css">
+    <script src="ts/recomendados.ts" defer></script>
+    <script src="js/recomendados.js" defer></script>
 </head>
 <body>
     <header>
@@ -44,7 +46,7 @@
             <div class="banner-puntos" id="banner-puntos"></div>
         </section>
 
-        <section class="descripcion">
+        <section class="descripcion" id="sobre-ecoruta">
             <h3>Sobre EcoRuta</h3>
             <div class="descripcion_contenido">
                 <p>
@@ -64,7 +66,7 @@
 
 
 
-        <section class="seccion-explora">
+        <section class="seccion-explora" id="explora-ecoruta">
             <h2>Explora</h2>
             <div class="tarjetas">
                 <div class="tarjeta__item">
@@ -91,7 +93,7 @@
             </div>
         </section>
 
-        <section class="recomendados__contenedor">
+        <section class="recomendados__contenedor" id="favoritos-semana">
 
             <h2 class="recomendados__titulo">
                 Los Favoritos de la Semana
@@ -107,13 +109,58 @@
 
     </main>
 
-    <footer>
-        <h4>Contacto</h4>
-        <p>
-            Correo: ecoruta@gmail.com <br>
-            Número telefónico: +56920189289 <br>
-            Redes: <a href="#">LinkTree</a>
-        </p>
+    <footer class="pie">
+        <div class="pie__franja">
+            <div class="pie__franja-contenido">
+                <span>EcoRuta Temuco</span>
+                <span>Rutas accesibles y emprendimientos locales</span>
+            </div>
+        </div>
+
+        <div class="pie__contenido">
+            <div class="pie__col pie__col--marca">
+                <a href="./index.html" class="pie__logo" aria-label="Ir al inicio de EcoRuta">
+                    <img src="./assets/iconos/ecorutalogo.png" alt="Logo de EcoRuta" loading="lazy">
+                </a>
+                <p>Reunimos rutas al aire libre y emprendimientos locales de Temuco y Padre Las Casas para que planifiques tu paseo con confianza.</p>
+                <div class="pie__redes">
+                    <a class="pie__red" href="https://wa.me/56920189289" aria-label="Escribirnos por WhatsApp" target="_blank" rel="noopener">
+                        <img src="./assets/iconos/whatsapp.webp" alt="" loading="lazy">
+                    </a>
+                    <a class="pie__red" href="#" aria-label="Ver nuestros enlaces en LinkTree">LinkTree</a>
+                </div>
+            </div>
+
+            <div class="pie__col" role="navigation" aria-label="Mapa del sitio">
+                <h4>Explora</h4>
+                <ul>
+                    <li><a href="./index.html">Inicio</a></li>
+                    <li><a href="paginas/lugares.html">Lugares</a></li>
+                    <li><a href="paginas/horarios.html">Horarios</a></li>
+                    <li><a href="paginas/mapa.html">Rutas</a></li>
+                    <li><a href="paginas/info.html">Información</a></li>
+                    <li><a href="paginas/emprendimientos.html">Emprendimientos</a></li>
+                </ul>
+            </div>
+
+            <div class="pie__col" role="navigation" aria-label="En esta página">
+                <h4>En esta página</h4>
+                <ul>
+                    <li><a href="#sobre-ecoruta">Sobre EcoRuta</a></li>
+                    <li><a href="#explora-ecoruta">Explora</a></li>
+                    <li><a href="#favoritos-semana">Favoritos de la semana</a></li>
+                </ul>
+            </div>
+
+            <div class="pie__col">
+                <h4>Atención a usuarios</h4>
+                <ul>
+                    <li><a href="paginas/info.html#titulo-sugerencias">Enviar una sugerencia o reportar un problema</a></li>
+                    <li><a href="mailto:ecoruta@gmail.com">ecoruta@gmail.com</a></li>
+                    <li><a href="tel:+56920189289">+56 9 2018 9289</a></li>
+                </ul>
+            </div>
+        </div>
     </footer>
 
     <div class="copy">

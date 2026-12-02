@@ -7,6 +7,7 @@
     <link rel="icon" type="image/png" href="../assets/iconos/ecorutalogo.png">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
     <link rel="stylesheet" href="../css/style_mapa.css">
+    <link rel="stylesheet" href="../css/footer.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js" defer></script>
     <script src="../js/mapa.js" defer></script>
 </head>
@@ -25,7 +26,7 @@
         </div>
     </nav>
 
-    <section class="planificador">
+    <section class="planificador" id="seccion-planificador">
         <h2>Planifica tu ruta</h2>
         <p class="intro">Elige los lugares que quieres visitar, ordénalos y mira tu recorrido a pie o en bicicleta sobre el mapa.</p>
 
@@ -53,12 +54,12 @@
             </div>
 
             <div class="plan-lateral">
-                <section class="panel">
+                <section class="panel" id="panel-recorrido">
                     <h3>Tu recorrido</h3>
                     <p id="paradas-vacio" class="estado">Aún no hay destinos. Agrega lugares de la lista.</p>
                     <ol id="lista-paradas" class="paradas"></ol>
                 </section>
-                <section class="panel">
+                <section class="panel" id="panel-lugares">
                     <h3>Lugares disponibles</h3>
                     <div id="estado-lugares" class="estado" role="status" aria-live="polite"></div>
                     <ul id="lista-lugares" class="lugares-lista"></ul>
@@ -67,13 +68,58 @@
         </div>
     </section>
 
-    <footer>
-            <h4>Contacto</h4>
-            <p>Correo: ecoruta@gmail.com <br>
-                Numero telefonico: +56920189289 <br>
-                Redes: <a href="">LinkTree</a>
-            </p>
-            <br>
+    <footer class="pie">
+        <div class="pie__franja">
+            <div class="pie__franja-contenido">
+                <span>EcoRuta Temuco</span>
+                <span>Rutas accesibles y emprendimientos locales</span>
+            </div>
+        </div>
+
+        <div class="pie__contenido">
+            <div class="pie__col pie__col--marca">
+                <a href="../index.html" class="pie__logo" aria-label="Ir al inicio de EcoRuta">
+                    <img src="../assets/iconos/ecorutalogo.png" alt="Logo de EcoRuta" loading="lazy">
+                </a>
+                <p>Reunimos rutas al aire libre y emprendimientos locales de Temuco y Padre Las Casas para que planifiques tu paseo con confianza.</p>
+                <div class="pie__redes">
+                    <a class="pie__red" href="https://wa.me/56920189289" aria-label="Escribirnos por WhatsApp" target="_blank" rel="noopener">
+                        <img src="../assets/iconos/whatsapp.webp" alt="" loading="lazy">
+                    </a>
+                    <a class="pie__red" href="#" aria-label="Ver nuestros enlaces en LinkTree">LinkTree</a>
+                </div>
+            </div>
+
+            <div class="pie__col" role="navigation" aria-label="Mapa del sitio">
+                <h4>Explora</h4>
+                <ul>
+                    <li><a href="../index.html">Inicio</a></li>
+                    <li><a href="lugares.html">Lugares</a></li>
+                    <li><a href="horarios.html">Horarios</a></li>
+                    <li><a href="mapa.html">Rutas</a></li>
+                    <li><a href="info.html">Información</a></li>
+                    <li><a href="emprendimientos.html">Emprendimientos</a></li>
+                </ul>
+            </div>
+
+            <div class="pie__col" role="navigation" aria-label="En esta página">
+                <h4>En esta página</h4>
+                <ul>
+                    <li><a href="#seccion-planificador">Planifica tu ruta</a></li>
+                    <li><a href="#panel-recorrido">Tu recorrido</a></li>
+                    <li><a href="#panel-lugares">Lugares disponibles</a></li>
+                </ul>
+            </div>
+
+            <div class="pie__col">
+                <h4>Atención a usuarios</h4>
+                <ul>
+                    <li><a href="info.html#titulo-sugerencias">Enviar una sugerencia o reportar un problema</a></li>
+                    <li><a href="mailto:ecoruta@gmail.com">ecoruta@gmail.com</a></li>
+                    <li><a href="tel:+56920189289">+56 9 2018 9289</a></li>
+                </ul>
+            </div>
+        </div>
     </footer>
     <div class="copy">
             <p>&copy; 2026 EcoRuta. Todos los derechos reservados.</p>
