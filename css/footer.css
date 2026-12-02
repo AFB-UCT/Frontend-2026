@@ -1,0 +1,153 @@
+/* ===================================================================
+   Footer compartido de EcoRuta
+   Se enlaza DESPUÉS del CSS propio de cada página (index, lugares,
+   horarios, mapa, información y emprendimientos).
+   =================================================================== */
+
+.pie {
+    --pie-fondo: #1A2A23;
+    --pie-franja: #2B5441;
+    --pie-texto: #E1ECE7;
+    --pie-claro: #F2F8F6;
+    --pie-hover: #D5E5DD;
+    --pie-radio: 12px;
+
+    width: 100%;
+    background-color: var(--pie-fondo);
+    color: var(--pie-texto);
+    text-align: left;
+    line-height: 1.6;
+}
+
+.pie img {
+    display: block;
+    max-width: 100%;
+}
+
+.pie__franja {
+    background-color: var(--pie-franja);
+    padding: 10px 20px;
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.pie__franja-contenido {
+    max-width: 1200px;
+    margin-inline: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px 20px;
+}
+
+.pie__contenido {
+    max-width: 1200px;
+    margin-inline: auto;
+    padding: 40px 20px 30px;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+    gap: 30px;
+}
+
+.pie__col {
+    min-width: 0;
+    overflow-wrap: break-word;
+}
+
+.pie h4 {
+    color: #fff;
+    font-size: 1.35rem;
+    font-weight: 800;
+    margin-bottom: 16px;
+}
+
+.pie ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.pie a {
+    color: var(--pie-texto);
+    text-decoration: none;
+}
+
+.pie a:hover {
+    color: #fff;
+    text-decoration: underline;
+}
+
+.pie a:focus-visible {
+    outline: 3px solid var(--pie-texto);
+    outline-offset: 2px;
+}
+
+.pie__col--marca {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+}
+
+.pie__logo {
+    background-color: var(--pie-claro);
+    border-radius: var(--pie-radio);
+    padding: 8px;
+}
+
+.pie__logo img {
+    height: 64px;
+    width: auto;
+}
+
+.pie__redes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.pie a.pie__red {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    height: 44px;
+    padding: 0 14px;
+    border-radius: 999px;
+    background-color: var(--pie-claro);
+    color: var(--pie-fondo);
+    font-weight: 700;
+    text-decoration: none;
+    transition: background-color 0.2s ease;
+}
+
+.pie a.pie__red:hover {
+    background-color: var(--pie-hover);
+    color: var(--pie-fondo);
+    text-decoration: none;
+}
+
+.pie__red img {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+}
+
+/* Línea divisoria entre el footer y la franja de copyright */
+.pie + .copy {
+    border-top: 1px solid #2B5441;
+}
+
+@media (max-width: 900px) {
+    .pie__contenido {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 560px) {
+    .pie__contenido {
+        grid-template-columns: 1fr;
+    }
+}
