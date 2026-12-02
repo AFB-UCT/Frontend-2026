@@ -160,7 +160,7 @@ main {
     height: 12px;
     border: none;
     border-radius: 50%;
-    background-color: rgba(255, 255, 255, 0.6);
+    background-color: rgba(255, 255, 255, 0);
     cursor: pointer;
     transition: all 0.2s ease;
 }
@@ -300,20 +300,6 @@ main {
 
 .seccion-explora .tarjeta__item-info a:hover {
     background-color: #1F7A4D;
-}
-
-footer {
-    width: 100%;
-    background-color: #F2F8F6;
-    text-align: center;
-    line-height: 1.6;
-    margin-bottom: 50px;
-}
-
-footer h4 {
-    color: #2B5441;
-    font-size: 1.2rem;
-    margin-bottom: 10px;
 }
 
 .copy {
