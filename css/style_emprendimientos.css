@@ -262,4 +262,287 @@ main {
     .recomendados__titulo {
         font-size: 1.6rem;
     }
+
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .formulario-emprendimiento__form {
+        padding: 18px;
+    }
+
+    .emprendimientos__titulo {
+        font-size: 1.6rem;
+    }
+}
+
+/* ===== Listado y registro de emprendimientos ===== */
+.emprendimientos__contenedor {
+    width: 90%;
+    max-width: 1200px;
+    margin: 50px auto 35px auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+}
+
+.emprendimientos__titulo {
+    font-size: 2rem;
+    color: #1A2A23;
+    text-align: center;
+}
+
+.emprendimientos__grid {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.emprendimiento-card {
+    background-color: #D5E5DD;
+    border: 1px solid #1F7A4D;
+    border-radius: 10px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.emprendimiento-card__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.emprendimiento-card__tag {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    background-color: #2B5441;
+    color: #E1ECE7;
+}
+
+.emprendimiento-card__tag--sector {
+    background-color: #E1ECE7;
+    color: #1A2A23;
+    border: 1px solid #1F7A4D;
+}
+
+.emprendimiento-card__nombre {
+    font-size: 1.3rem;
+    color: #1A2A23;
+}
+
+.emprendimiento-card__responsable {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #2B5441;
+}
+
+.emprendimiento-card__descripcion {
+    font-size: 0.98rem;
+    line-height: 1.45;
+    color: #1A2A23;
+    flex: 1;
+}
+
+.emprendimiento-card__contacto {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 0.92rem;
+    color: #1A2A23;
+    padding-top: 8px;
+    border-top: 1px solid #1F7A4D;
+    overflow-wrap: anywhere;
+}
+
+.emprendimiento-card__acciones {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 4px;
+}
+
+.emprendimiento-card__link {
+    display: inline-block;
+    padding: 8px 14px;
+    background-color: #2B5441;
+    color: #ffffff;
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: background-color 0.2s ease;
+}
+
+.emprendimiento-card__link:hover {
+    background-color: #1F7A4D;
+}
+
+.btn-eliminar-emprendimiento {
+    background-color: transparent;
+    color: #7a1010;
+    border: 1px solid #c0392b;
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-eliminar-emprendimiento:hover {
+    background-color: #c0392b;
+    color: #ffffff;
+}
+
+/* ===== Formulario de registro de emprendedores ===== */
+.formulario__emprendimiento {
+    background-color: #D5E5DD;
+    width: 90%;
+    max-width: 1200px;
+    padding: 25px 20px;
+    margin-bottom: 50px;
+    border: 1px solid #1F7A4D;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.formulario__emprendimiento h3 {
+    font-size: 1.4rem;
+    color: #1A2A23;
+    text-align: center;
+}
+
+.formulario__emprendimiento-subtitulo {
+    text-align: center;
+    max-width: 680px;
+    font-size: 0.98rem;
+    color: #1A2A23;
+}
+
+.formulario-emprendimiento__form {
+    width: 100%;
+    max-width: 760px;
+    background-color: #E1ECE7;
+    padding: 25px;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-group label {
+    font-weight: 600;
+    color: #1A2A23;
+    font-size: 1rem;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid #1F7A4D;
+    background-color: #F2F8F6;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 1rem;
+    color: #1A2A23;
+    outline: none;
+}
+
+.form-group input,
+.form-group select {
+    min-height: 44px;
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 90px;
+}
+
+.formulario-emprendimiento__btn {
+    margin-top: 6px;
+    padding: 14px 20px;
+    background-color: #2B5441;
+    color: #ffffff;
+    border: 1px solid #1A2A23;
+    border-radius: 10px;
+    font-size: 1.05rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.formulario-emprendimiento__btn:hover {
+    background-color: #1F7A4D;
+    transform: translateY(-2px);
+}
+
+.formulario-emprendimiento__btn.enviado {
+    background-color: #2e7d4f;
+}
+
+.formulario-emprendimiento__estado {
+    text-align: center;
+    font-weight: 600;
+    color: #14532d;
+    background-color: #F2F8F6;
+    border: 1px solid #2e7d4f;
+    border-radius: 8px;
+    padding: 10px 14px;
+}
+
+.formulario-emprendimiento__estado.error-estado {
+    color: #7a1010;
+    background-color: #f8d7da;
+    border-color: #c0392b;
+}
+
+/* ===== Validación ===== */
+.error {
+    border: 2px solid #c0392b !important;
+}
+
+.exito {
+    border: 2px solid #2e7d4f !important;
+}
+
+.aviso-error {
+    display: block;
+    margin-top: 2px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: #7a1010;
+}
+
+.aviso-exito {
+    display: block;
+    margin-top: 2px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: #14532d;
 }
