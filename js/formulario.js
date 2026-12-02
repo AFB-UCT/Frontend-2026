@@ -143,7 +143,8 @@ form.addEventListener("submit", async (e) => {
         "name": nombre.value.trim(),
         "mail": correo.value.trim(),
         "mail-subject": asunto.value.trim(),
-        "mail-body": mensaje.value.trim()
+        "mail-body": mensaje.value.trim(),
+        "leida": false
     };
     boton.disabled = true;
     boton.textContent = "Enviando...";

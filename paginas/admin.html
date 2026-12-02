@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoRuta - Panel de Administración</title>
+    <meta name="description" content="Panel de administración de EcoRuta para revisar y aprobar solicitudes de emprendimientos y eventos locales.">
+    <link rel="stylesheet" href="../css/style_admin.css">
+    <script src="../js/solicitudes.js" defer></script>
+    <script src="../js/admin.js" defer></script>
+</head>
+<body>
+    <header>
+        <h1><a href="../index.html">EcoRuta</a></h1>
+    </header>
+
+    <nav>
+        <div class="nav__l">
+            <a href="lugares.html" aria-label="Ver el catálogo completo de lugares">Lugares</a>
+            <a href="horarios.html" aria-label="Ver los horarios de los servicios">Horarios</a>
+            <a href="mapa.html" aria-label="Ver el mapa de rutas y sucursales">Mapa</a>
+            <a href="info.html" aria-label="Ver información sobre la empresa">Información</a>
+            <a href="emprendimientos.html" aria-label="Ver los Emprendimientos">Emprendimientos</a>
+            <a href="#" class="nav__activo" aria-current="page" aria-label="Panel de administración">Admin</a>
+        </div>
+    </nav>
+
+    <main>
+        <section id="admin-login" class="admin-login" aria-labelledby="titulo-login">
+            <div class="admin-login__contenido">
+                <h2 id="titulo-login">Acceso de administración</h2>
+                <p>Ingresa tus credenciales para gestionar las solicitudes de EcoRuta.</p>
+                <form id="form-admin-login" class="admin-login__formulario">
+                    <div class="admin-login__campo">
+                        <label for="admin-usuario">Usuario</label>
+                        <input type="text" id="admin-usuario" name="usuario" autocomplete="username" required>
+                    </div>
+                    <div class="admin-login__campo">
+                        <label for="admin-clave">Contraseña</label>
+                        <input type="password" id="admin-clave" name="clave" autocomplete="current-password" required>
+                    </div>
+                    <p id="admin-login-error" class="admin-login__error" role="alert" hidden></p>
+                    <button type="submit" class="admin-btn admin-btn--primario">Iniciar sesión</button>
+                </form>
+            </div>
+        </section>
+
+        <div id="admin-contenido" hidden>
+        <section class="admin__cabecera" aria-labelledby="titulo-admin">
+            <div class="admin__cabecera-texto">
+                <h2 id="titulo-admin">Panel de Administración</h2>
+                <p>
+                    Gestiona las solicitudes entrantes para aprobar o rechazar nuevos emprendimientos y eventos antes de su publicación en EcoRuta.
+                </p>
+            </div>
+            <div class="admin__cabecera-acciones">
+                <button type="button" id="btn-cerrar-sesion" class="admin-btn admin-btn--secundario">
+                    Cerrar sesión
+                </button>
+                <button type="button" id="btn-cargar-demo" class="admin-btn admin-btn--secundario">
+                    Cargar solicitudes de prueba
+                </button>
+                <button type="button" id="btn-actualizar" class="admin-btn admin-btn--primario">
+                    Actualizar
+                </button>
+            </div>
+        </section>
+
+        <section class="admin__resumen" aria-label="Resumen de solicitudes">
+            <article class="kpi-card kpi-card--destacado">
+                <span class="kpi-card__etiqueta">Solicitudes pendientes</span>
+                <strong class="kpi-card__valor" id="stat-pendientes">0</strong>
+            </article>
+            <article class="kpi-card">
+                <span class="kpi-card__etiqueta">Emprendimientos por revisar</span>
+                <strong class="kpi-card__valor" id="stat-emp-pendientes">0</strong>
+            </article>
+            <article class="kpi-card">
+                <span class="kpi-card__etiqueta">Eventos por revisar</span>
+                <strong class="kpi-card__valor" id="stat-evt-pendientes">0</strong>
+            </article>
+            <article class="kpi-card">
+                <span class="kpi-card__etiqueta">Publicados activos</span>
+                <strong class="kpi-card__valor" id="stat-publicados">0</strong>
+            </article>
+        </section>
+
+        <section class="admin__panel" aria-label="Gestión de solicitudes y publicaciones">
+            <div class="admin__vistas" role="tablist" aria-label="Vistas del panel">
+                <button type="button" role="tab" class="vista-tab activo" data-vista="solicitudes" aria-selected="true">
+                    Bandeja de solicitudes
+                </button>
+                <button type="button" role="tab" class="vista-tab" data-vista="publicados" aria-selected="false">
+                    Publicados activos
+                </button>
+                <button type="button" role="tab" class="vista-tab" data-vista="sugerencias" aria-selected="false">
+                    Sugerencias y reportes
+                </button>
+            </div>
+
+            <div id="admin-sugerencias-vistas" class="admin__vistas admin__vistas--secundarias" role="tablist" aria-label="Estado de sugerencias y reportes" hidden>
+                <button type="button" role="tab" class="sugerencias-tab activo" data-sugerencias-vista="nuevas" aria-selected="true">
+                    Nuevas
+                </button>
+                <button type="button" role="tab" class="sugerencias-tab" data-sugerencias-vista="leidas" aria-selected="false">
+                    Leídas
+                </button>
+            </div>
+
+            <div class="admin__filtros">
+                <div class="filtro-grupo">
+                    <label for="filtro-tipo">Tipo</label>
+                    <select id="filtro-tipo">
+                        <option value="todos">Todos</option>
+                        <option value="emprendimiento">Emprendimientos</option>
+                        <option value="evento">Eventos</option>
+                    </select>
+                </div>
+
+                <div class="filtro-grupo" id="grupo-filtro-estado">
+                    <label for="filtro-estado">Estado</label>
+                    <select id="filtro-estado">
+                        <option value="pendiente">Pendientes</option>
+                        <option value="aprobado">Aprobadas</option>
+                        <option value="rechazado">Rechazadas</option>
+                        <option value="todos">Todos los estados</option>
+                    </select>
+                </div>
+
+                <div class="filtro-grupo filtro-grupo--busqueda">
+                    <label for="admin-busqueda">Buscar</label>
+                    <input type="search" id="admin-busqueda" placeholder="Buscar por nombre, responsable, lugar o sector...">
+                </div>
+            </div>
+
+            <div id="admin-alerta" class="admin__alerta" role="status" aria-live="polite" hidden></div>
+
+            <div id="admin-lista" class="admin__lista" aria-live="polite"></div>
+            <p id="admin-vacio" class="estado-vacio" hidden>
+                No hay solicitudes que coincidan con los filtros actuales.
+            </p>
+            <div id="admin-sugerencias-lista" class="admin__lista" aria-live="polite" hidden></div>
+            <div id="admin-sugerencias-alerta" class="admin__alerta" role="status" aria-live="polite" hidden></div>
+            <p id="admin-sugerencias-vacio" class="estado-vacio" hidden>
+                Todavía no hay sugerencias ni reportes recibidos.
+            </p>
+        </section>
+
+        <footer>
+            <h4>Contacto</h4>
+            <p>
+                Correo: ecoruta@gmail.com <br>
+                Número telefónico: +56920189289 <br>
+                Edificio: Edificio Av. Alemania 569 <br>
+                Redes: <a href="#">LinkTree</a>
+            </p>
+        </footer>
+
+        <div class="copy">
+            <p>&copy; 2026 EcoRuta. Todos los derechos reservados.</p>
+        </div>
+        </div>
+    </main>
+</body>
+</html>

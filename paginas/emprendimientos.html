@@ -7,11 +7,12 @@
 
     <title>EcoRuta</title>
     <link rel="icon" type="image/png" href="../assets/iconos/ecorutalogo.png">
-    <link rel="stylesheet" href="../css/plantilla.css">
     <link rel="stylesheet" href="../css/style_emprendimientos.css">
     <link rel="stylesheet" href="../css/footer.css">
 
+    <script src="../js/solicitudes.js" defer></script>
     <script src="../js/recomendados.js" defer></script>
+    <script src="../js/emprendimientos.js" defer></script>
 </head>
 
 <body>
@@ -32,6 +33,84 @@
             </div>
         </nav>
 
+        <section class="emprendimientos__contenedor" aria-labelledby="titulo-emprendimientos">
+            <h2 id="titulo-emprendimientos" class="emprendimientos__titulo">Emprendimientos locales</h2>
+
+            <div id="lista-emprendimientos" class="emprendimientos__grid" aria-live="polite"></div>
+            <p id="emprendimientos-vacio" class="estado-vacio">
+                Aún no hay emprendimientos aprobados. ¡Sé el primero en enviar tu solicitud!
+            </p>
+        </section>
+
+        <section class="formulario__emprendimiento" aria-labelledby="titulo-registro-emprendedor">
+            <h3 id="titulo-registro-emprendedor">Solicitar registro de emprendimiento</h3>
+            <p class="formulario__emprendimiento-subtitulo">
+                ¿Tienes un emprendimiento local en Temuco o sus alrededores? Envía tu solicitud para que el equipo de EcoRuta la revise y publique en la plataforma.
+            </p>
+            <form id="form-emprendimiento" class="formulario-emprendimiento__form" novalidate>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="emp-nombre">Nombre del emprendimiento</label>
+                        <input type="text" id="emp-nombre" name="nombre" placeholder="Ej: Mieles del Ñielol" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="emp-responsable">Nombre del emprendedor/a</label>
+                        <input type="text" id="emp-responsable" name="responsable" placeholder="Ej: Camila Soto" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="emp-categoria">Rubro o categoría</label>
+                        <select id="emp-categoria" name="categoria" required>
+                            <option value="">Selecciona una categoría</option>
+                            <option value="Artesanía">Artesanía</option>
+                            <option value="Gastronomía local">Gastronomía local</option>
+                            <option value="Turismo y guías">Turismo y guías</option>
+                            <option value="Productos agrícolas">Productos agrícolas</option>
+                            <option value="Tienda o punto de venta">Tienda o punto de venta</option>
+                            <option value="Otro">Otro</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="emp-sector">Sector o localidad</label>
+                        <select id="emp-sector" name="sector" required>
+                            <option value="">Selecciona un sector</option>
+                            <option value="Temuco">Temuco</option>
+                            <option value="Padre Las Casas">Padre Las Casas</option>
+                            <option value="Labranza">Labranza</option>
+                            <option value="Cholchol">Cholchol</option>
+                            <option value="Vilcún">Vilcún</option>
+                            <option value="Otros sectores rurales">Otros sectores rurales</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="emp-telefono">Teléfono / WhatsApp</label>
+                        <input type="tel" id="emp-telefono" name="telefono" placeholder="Ej: +56912345678" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="emp-correo">Correo electrónico</label>
+                        <input type="email" id="emp-correo" name="correo" placeholder="Ej: contacto@emprendimiento.cl" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="emp-enlace">Sitio web o red social (opcional)</label>
+                    <input type="url" id="emp-enlace" name="enlace" placeholder="https://instagram.com/tuemprendimiento">
+                </div>
+
+                <div class="form-group">
+                    <label for="emp-descripcion">Descripción del emprendimiento</label>
+                    <textarea id="emp-descripcion" name="descripcion" rows="3" placeholder="Describe qué productos o servicios ofreces..." required></textarea>
+                </div>
+
+                <button type="submit" class="formulario-emprendimiento__btn">Enviar solicitud</button>
+                <p id="emp-estado" class="formulario-emprendimiento__estado" role="status" aria-live="polite" hidden></p>
+            </form>
+        </section>
 
         <footer class="pie">
             <div class="pie__franja">
