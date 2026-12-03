@@ -6,9 +6,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>EcoRuta</title>
     <link rel="icon" type="image/png" href="./assets/iconos/ecorutalogo.png">
+    <link rel="preload" as="image" href="./assets/imagenes/Temuco-paisaje-1.webp" fetchpriority="high">
     <link rel="stylesheet" href="./style_index.css">
     <link rel="stylesheet" href="./css/footer.css">
-    <script src="ts/recomendados.ts" defer></script>
     <script src="js/recomendados.js" defer></script>
 </head>
 <body>
@@ -27,7 +27,7 @@
 
     <main>
         <section class="banner" id="banner" tabindex="0" aria-roledescription="carrusel" aria-label="Imágenes destacadas de EcoRuta">
-            <div class="banner-fondo" id="banner-fondo"></div>
+            <div class="banner-fondo" id="banner-fondo" style="background-image: url('./assets/imagenes/Temuco-paisaje-1.webp')"></div>
 
             <button class="banner-flecha banner-flecha--anterior" id="anterior" aria-label="Mostrar la imagen anterior">
                 &#10094;
@@ -58,7 +58,7 @@
                     </span>
                 </p>
                 <aside>
-                    <img src="https://araucaniadiario.cl/download/multimedia.grande.8f0917809b8e1e89.666f746f2074656d75636f5f6772616e64652e6a7067.jpg" alt="Ciudad de Temuco">
+                    <img src="./assets/imagenes/Temuco-paisaje-2.webp" alt="Paisaje de Temuco" loading="lazy" decoding="async">
                 </aside>
             </div>
         </section>
@@ -69,21 +69,21 @@
             <h2>Explora</h2>
             <div class="tarjetas">
                 <div class="tarjeta__item">
-                    <img src="assets/imagenes/Temuco-paisaje-1.webp" alt="Paisaje natural representativo del catálogo de lugares">
+                    <img src="assets/imagenes/Temuco-paisaje-1.webp" alt="Paisaje natural representativo del catálogo de lugares" loading="lazy" decoding="async">
                     <div class="tarjeta__item-info">
                         <h3>Ver Rutas</h3>
                         <a href="paginas/lugares.html">Ver ></a>
                     </div>
                 </div>
                 <div class="tarjeta__item">
-                    <img src="assets/imagenes/Mapa-temuco.webp" alt="Vista previa del mapa de rutas y sucursales">
+                    <img src="assets/imagenes/Mapa-temuco.webp" alt="Vista previa del mapa de rutas y sucursales" loading="lazy" decoding="async">
                     <div class="tarjeta__item-info">
                         <h3>Mapa</h3>
                         <a href="paginas/mapa.html">Ver ></a>
                     </div>
                 </div>
                 <div class="tarjeta__item">
-                    <img src="assets/imagenes/Feria-artesanal.webp" alt="Vista previa de los lugares recomendados">
+                    <img src="assets/imagenes/Feria-artesanal.webp" alt="Vista previa de los lugares recomendados" loading="lazy" decoding="async">
                     <div class="tarjeta__item-info">
                         <h3>Emprendimientos</h3>
                         <a href="paginas/emprendimientos.html" aria-label="Ver los lugares recomendados">Ver ></a>

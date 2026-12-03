@@ -1,21 +1,21 @@
 const diapositivas = [
     {
-        imagen: "https://media.istockphoto.com/id/522629342/es/foto/araucaria-bosque-en-conguillio-parque-nacional-chile.jpg?s=612x612&w=0&k=20&c=WV_sJsuUyDALHfGpSMAKbXt1bhhFWoMemsHRofh_BBQ=",
+        imagen: "./assets/imagenes/Temuco-paisaje-1.webp",
         titulo: "EcoRuta Temuco",
         descripcion: "Conectando rutas al aire libre con emprendedores locales",
     },
     {
-        imagen: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQCMuNhsMsSUfuZolzSBhDLriOP7q2wEFhtuRrlSse5Aw&s=10",
+        imagen: "./assets/imagenes/Temuco-paisaje-2.webp",
         titulo: "Cerro Ñielol",
         descripcion: "Senderos y miradores en pleno centro de la ciudad",
     },
     {
-        imagen: "https://lenguasyliteraturas.ufro.cl/wp-content/uploads/2014/12/Museo_Nacional_Ferroviario_Pablo_Neruda_de_Temuco_11-scaled.jpg",
+        imagen: "./assets/imagenes/Mapa-temuco.webp",
         titulo: "Museo Ferroviario",
         descripcion: "Un gran recorrido historico por los trenes de Chile",
     },
     {
-        imagen: "https://destinotemuco.cl/wp-content/uploads/2024/09/Feria-Pinto-01-1-1024x483.jpg",
+        imagen: "./assets/imagenes/Feria-pinto-1.webp",
         titulo: "Feria Pinto",
         descripcion: "Cultura y tradición local",
     },
@@ -34,11 +34,6 @@ const contenedorPuntos = document.getElementById("banner-puntos");
 let indice = 0;
 let temporizador = null;
 const puntos = [];
-
-diapositivas.forEach((d) => {
-    const img = new Image();
-    img.src = d.imagen;
-});
 
 diapositivas.forEach((_, i) => {
     const punto = document.createElement("button");
